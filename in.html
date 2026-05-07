@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mall of America — The World Comes Here</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#111008;
+  --bg2:#181410;
+  --bg3:#1E1A10;
+  --gold:#D4943A;
+  --gold2:#E8B860;
+  --gold3:#F5D88A;
+  --goldx:#C07C20;
+  --card:#1E1A10;
+  --card2:#252018;
+  --card3:#2C2618;
+  --bdr:rgba(212,148,58,.18);
+  --bdr2:rgba(212,148,58,.08);
+  --tx:#F5F0E6;
+  --tm:#9E9888;
+  --td:#504C42;
+  --w:#FFFFFF;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);overflow:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#cursor{position:fixed;z-index:9999;pointer-events:none}
+.c-outer{position:absolute;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%);transition:width .4s,height .4s,opacity .3s;opacity:.7}
+.c-inner{position:absolute;width:6px;height:6px;background:var(--gold2);border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.hovering .c-outer{width:56px;height:56px;opacity:1;border-color:var(--gold2)}
+.hovering .c-inner{width:3px;height:3px}
+
+/* ── SCROLL DECK ── */
+.deck{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory}
+.sec{height:100vh;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:1.2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(17,16,8,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bdr2);
+}
+.logo-mark{display:flex;align-items:center;gap:.75rem}
+.logo-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold3) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:800;color:var(--bg);letter-spacing:-.02em;
+}
+.logo-text{font-size:.85rem;font-weight:700;color:var(--w);letter-spacing:.02em}
+.logo-sub{font-size:.48rem;font-weight:400;letter-spacing:.35em;text-transform:uppercase;color:var(--td)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:.65rem;font-weight:500;color:var(--tm);text-decoration:none;cursor:none;letter-spacing:.04em;transition:color .3s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-cta{
+  font-size:.62rem;font-weight:600;letter-spacing:.08em;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  color:var(--bg);padding:.55rem 1.4rem;border-radius:100px;
+  cursor:none;border:none;transition:opacity .3s;
+}
+.nav-cta:hover{opacity:.88}
+
+/* ── DOT NAV ── */
+.dot-nav{position:fixed;right:2rem;top:50%;transform:translateY(-50%);z-index:500;display:flex;flex-direction:column;gap:1rem}
+.dn{width:6px;height:6px;border-radius:50%;background:var(--td);cursor:none;transition:all .3s;position:relative}
+.dn::after{content:attr(data-l);position:absolute;right:1.4rem;top:50%;transform:translateY(-50%);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);white-space:nowrap;opacity:0;transition:opacity .3s}
+.dn:hover::after,.dn.on::after{opacity:1}
+.dn.on{background:var(--gold);width:8px;height:8px}
+
+/* ── SHARED ── */
+.eyebrow{font-size:.58rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);margin-bottom:1rem}
+.headline{font-size:clamp(2.8rem,5vw,5.5rem);font-weight:400;line-height:.92;color:var(--w);letter-spacing:-.02em;font-family:'Gloock',serif}
+.headline em{font-style:italic;font-family:'Fraunces',serif;color:var(--gold2);font-weight:300;letter-spacing:-.01em}
+.body-text{font-size:.73rem;line-height:1.85;color:var(--tm);font-weight:400}
+
+/* ── BUTTONS ── */
+.btn-gold{
+  font-size:.62rem;font-weight:600;letter-spacing:.06em;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  color:var(--bg);padding:.85rem 2rem;border-radius:100px;
+  cursor:none;border:none;transition:opacity .3s,transform .2s;display:inline-block;
+  font-family:'DM Sans',sans-serif;
+}
+.btn-gold:hover{opacity:.88;transform:translateY(-1px)}
+.btn-out{
+  font-size:.62rem;font-weight:600;letter-spacing:.06em;
+  color:var(--gold2);padding:.82rem 2rem;border-radius:100px;border:1.5px solid var(--bdr);
+  background:transparent;cursor:none;transition:background .3s,border-color .3s;display:inline-block;
+  font-family:'DM Sans',sans-serif;
+}
+.btn-out:hover{background:rgba(212,148,58,.08);border-color:var(--gold2)}
+
+/* ── GOLD CARD ── */
+.gcard{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 60%,var(--gold3) 100%);
+  border-radius:20px;overflow:hidden;position:relative;
+}
+.gcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15) 0%,transparent 60%)}
+
+/* ── DARK CARD ── */
+.dcard{background:var(--card);border-radius:20px;border:1px solid var(--bdr2);overflow:hidden}
+.dcard2{background:var(--card2);border-radius:16px;border:1px solid var(--bdr2);overflow:hidden}
+
+/* ── GEOMETRIC DECORATORS ── */
+.geo-sq{position:absolute;border-radius:4px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%)}
+.geo-sq-out{position:absolute;border-radius:4px;border:1.5px solid var(--bdr)}
+.geo-dot{position:absolute;border-radius:50%;background:var(--gold2)}
+.geo-ring{position:absolute;border-radius:50%;border:1.5px solid var(--bdr)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.rv.d4{transition-delay:.4s}.rv.d5{transition-delay:.5s}.rv.d6{transition-delay:.6s}
+.rv.scale{opacity:0;transform:scale(.92);transition:opacity .8s ease,transform .8s ease}
+.rv.scale.on{opacity:1;transform:scale(1)}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes float2{0%,100%{transform:translateY(-8px) rotate(0deg)}50%{transform:translateY(6px) rotate(3deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 30px rgba(212,148,58,.3)}50%{box-shadow:0 0 60px rgba(212,148,58,.6)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* ══════════════════════════════════
+   §0  HERO
+══════════════════════════════════ */
+#hero{background:var(--bg);justify-content:flex-start;align-items:stretch}
+
+.hero-inner{
+  width:100%;padding:7rem 3rem 0 3rem;
+  display:grid;grid-template-columns:1fr 480px;gap:3rem;align-items:start;
+}
+
+/* LEFT */
+.hero-left{padding-top:1rem;display:flex;flex-direction:column;gap:0}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--bdr);border-radius:100px;
+  padding:.4rem 1rem .4rem .5rem;margin-bottom:2rem;
+  opacity:0;animation:fadeUp .8s .3s forwards;
+  width:fit-content;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold2);animation:glow 2s infinite}
+.hero-badge-txt{font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+
+.hero-h1{
+  font-size:clamp(4rem,9.5vw,9rem);font-weight:400;line-height:.88;
+  letter-spacing:-.03em;color:var(--w);
+  font-family:'Gloock',serif;
+  opacity:0;animation:fadeUp 1s .5s forwards;
+  margin-bottom:1.8rem;
+}
+.hero-h1 span{display:block}
+.hero-h1 .gold-word{
+  font-style:italic;font-family:'Fraunces',serif;font-weight:300;
+  background:linear-gradient(90deg,var(--gold) 0%,var(--gold2) 40%,var(--gold3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.hero-sub{font-size:.75rem;line-height:1.85;color:var(--tm);max-width:480px;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s .8s forwards}
+.hero-btns{display:flex;gap:.9rem;margin-bottom:3rem;opacity:0;animation:fadeUp .8s 1s forwards}
+
+/* stat pill row */
+.hero-stats{
+  display:flex;gap:0;
+  opacity:0;animation:fadeUp .8s 1.2s forwards;
+}
+.hs-pill{
+  background:var(--card);border:1px solid var(--bdr2);border-radius:14px;
+  padding:.9rem 1.4rem;margin-right:.6rem;text-align:center;
+}
+.hs-num{font-size:1.5rem;font-weight:800;color:var(--w);display:block;line-height:1;letter-spacing:-.03em}
+.hs-lbl{font-size:.5rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--td)}
+
+/* RIGHT — 3D gold card column */
+.hero-right{position:relative;display:flex;flex-direction:column;gap:1rem;padding-top:.5rem;padding-bottom:0}
+
+/* main 3d card */
+.hero-gold-card{
+  width:100%;aspect-ratio:1.1;border-radius:24px;
+  background:linear-gradient(135deg,#3A2C10 0%,#6B4E18 30%,#C09030 60%,#E8C060 85%,#F8E090 100%);
+  position:relative;overflow:hidden;
+  animation:float 7s ease-in-out infinite;
+  box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 40px rgba(212,148,58,.2);
+  opacity:0;animation:fadeUp .8s .4s forwards, float 7s 1.2s ease-in-out infinite;
+}
+.hero-gold-card img{width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.7}
+
+/* gold orb SVG */
+.gold-orb{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,var(--gold3) 0%,var(--gold2) 30%,var(--gold) 60%,var(--goldx) 100%);
+  box-shadow:0 20px 60px rgba(192,120,32,.5);
+}
+
+/* visitor bubble */
+.visitor-bubble{
+  position:absolute;top:1.2rem;left:1.2rem;
+  background:rgba(17,16,8,.85);backdrop-filter:blur(16px);
+  border:1px solid var(--bdr);border-radius:16px;
+  padding:.9rem 1.2rem;
+  display:flex;align-items:center;gap:.75rem;
+}
+.vb-avatar-stack{display:flex}
+.vb-av{width:24px;height:24px;border-radius:50%;border:2px solid var(--bg);background:var(--card3);overflow:hidden;margin-left:-6px}
+.vb-av:first-child{margin-left:0}
+.vb-av img{width:100%;height:100%;object-fit:cover}
+.vb-plus{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:700;color:var(--bg);margin-left:-6px}
+.vb-text strong{display:block;font-size:.75rem;font-weight:800;color:var(--w);letter-spacing:-.02em}
+.vb-text span{font-size:.5rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+
+.hero-stat-card{
+  position:absolute;bottom:1.2rem;right:1.2rem;
+  background:rgba(17,16,8,.85);backdrop-filter:blur(16px);
+  border:1px solid var(--bdr);border-radius:16px;
+  padding:.9rem 1.2rem;
+}
+.hsc-num{font-size:1.6rem;font-weight:900;color:var(--w);letter-spacing:-.04em;display:block;line-height:1}
+.hsc-lbl{font-size:.5rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--tm)}
+
+/* small cards below */
+.hero-mini-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.hm-card{
+  background:var(--card2);border:1px solid var(--bdr2);border-radius:16px;
+  padding:1rem 1.2rem;display:flex;align-items:center;gap:.75rem;
+}
+.hm-icon{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;
+}
+.hm-num{font-size:.95rem;font-weight:800;color:var(--w);display:block;letter-spacing:-.02em;line-height:1.1}
+.hm-lbl{font-size:.48rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--td)}
+
+/* bottom logo strip */
+.logo-strip{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(17,16,8,1) 0%,rgba(17,16,8,.9) 70%,transparent);
+  padding:1.5rem 3rem;
+  display:flex;align-items:center;gap:3rem;
+}
+.ls-label{font-size:.48rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--td);white-space:nowrap}
+.ls-logos{display:flex;align-items:center;gap:2.5rem}
+.ls-logo{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--td);opacity:.6}
+.ls-sep{width:1px;height:14px;background:var(--td);opacity:.3}
+
+/* scroll cue */
+.scroll-hint{position:absolute;bottom:5.5rem;left:3rem;display:flex;align-items:center;gap:.7rem;opacity:0;animation:fadeUp .8s 1.6s forwards}
+.sh-line{width:24px;height:1px;background:linear-gradient(to right,var(--gold),transparent)}
+.sh-txt{font-size:.48rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--td)}
+
+/* ══════════════════════════════════
+   §1  SCALE
+══════════════════════════════════ */
+#scale{background:var(--bg2);align-items:stretch}
+
+.scale-wrap{
+  width:100%;height:100%;padding:7rem 3rem 3rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;z-index:2;
+}
+.scale-top{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:2.5rem}
+.scale-eyebrow{margin-bottom:.6rem}
+.scale-h{font-size:clamp(3rem,6vw,5.5rem);font-weight:400;line-height:.9;letter-spacing:-.02em;color:var(--w);font-family:'Gloock',serif}
+.scale-h em{font-style:italic;font-family:'Fraunces',serif;font-weight:300;color:var(--gold2)}
+.scale-intro{font-size:.72rem;line-height:1.88;color:var(--tm);max-width:420px}
+
+/* stat cards */
+.scale-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.sc-card{
+  background:var(--card);border:1px solid var(--bdr2);border-radius:20px;
+  padding:1.8rem 1.6rem;position:relative;overflow:hidden;transition:border-color .3s,background .3s;
+}
+.sc-card:hover{border-color:var(--bdr);background:var(--card2)}
+.sc-card-accent{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .8s ease}
+.sc-card.on .sc-card-accent{transform:scaleX(1)}
+.sc-img-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .4s}
+.sc-card:hover .sc-img-bg{opacity:.08}
+.sc-num{font-size:clamp(2rem,3.5vw,3.2rem);font-weight:900;color:var(--w);line-height:1;letter-spacing:-.04em;margin-bottom:.3rem}
+.sc-suf{font-size:1.2rem;color:var(--gold2)}
+.sc-lbl{font-size:.55rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:.5rem}
+.sc-note{font-size:.64rem;color:var(--td);line-height:1.5}
+
+/* demo row */
+.scale-bottom{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center;background:var(--card);border:1px solid var(--bdr2);border-radius:20px;padding:2rem 2.5rem}
+.sb-left{min-width:200px}
+.sb-head{font-size:1.3rem;font-weight:800;color:var(--w);letter-spacing:-.03em;margin-bottom:.4rem;line-height:1.1}
+.sb-sub{font-size:.65rem;color:var(--tm);line-height:1.7}
+.bars{display:flex;flex-direction:column;gap:1rem}
+.bar-row{display:flex;flex-direction:column;gap:.3rem}
+.bar-meta{display:flex;justify-content:space-between;font-size:.6rem;font-weight:500;color:var(--tm)}
+.bar-track{height:3px;background:var(--card3);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(to right,var(--gold),var(--gold2));border-radius:99px;width:0;transition:width 1.8s cubic-bezier(.16,1,.3,1)}
+
+/* ══════════════════════════════════
+   §2  RETAIL
+══════════════════════════════════ */
+#retail{background:var(--bg);align-items:stretch}
+
+.retail-wrap{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr}
+
+.retail-left{position:relative;overflow:hidden}
+.retail-left img{width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.8)}
+.retail-left-mask{position:absolute;inset:0;background:linear-gradient(to right,transparent 50%,var(--bg) 100%)}
+.retail-left-card{
+  position:absolute;bottom:2.5rem;left:2rem;right:50%;
+  background:rgba(17,16,8,.88);backdrop-filter:blur(20px);
+  border:1px solid var(--bdr);border-radius:20px;padding:1.5rem;
+}
+.rlc-title{font-size:.55rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--gold2);margin-bottom:.5rem}
+.rlc-body{font-size:.65rem;color:var(--tm);line-height:1.6}
+
+.retail-right{display:flex;flex-direction:column;justify-content:center;padding:5rem 3.5rem 5rem 3rem;position:relative}
+
+.tag-grid{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.4rem 0}
+.tag{
+  font-size:.55rem;font-weight:600;letter-spacing:.08em;
+  padding:.38rem .9rem;border-radius:100px;border:1px solid var(--bdr2);
+  color:var(--td);cursor:none;transition:all .25s;
+}
+.tag.on,.tag:hover{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);border-color:transparent}
+
+.retail-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:auto}
+.rs{background:var(--card);border:1px solid var(--bdr2);border-radius:14px;padding:1.1rem}
+.rs-n{font-size:1.5rem;font-weight:900;color:var(--w);display:block;letter-spacing:-.04em;line-height:1}
+.rs-l{font-size:.5rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--td);margin-top:.2rem}
+
+/* ══════════════════════════════════
+   §3  LUXURY (CREAM INVERSION)
+══════════════════════════════════ */
+#luxury{background:#F5EFE3}
+
+.lux-wrap{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr}
+
+.lux-left{
+  background:#F5EFE3;display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 3rem 5rem 4rem;
+}
+.lux-eyebrow{font-size:.56rem;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:#A07830;margin-bottom:1rem}
+.lux-title{font-size:clamp(3rem,5vw,5.2rem);font-weight:400;line-height:.9;letter-spacing:-.02em;color:#18140A;margin-bottom:1.4rem;font-family:'Gloock',serif}
+.lux-title em{font-style:italic;font-family:'Fraunces',serif;font-weight:300;color:#B08030}
+.lux-body{font-size:.7rem;line-height:1.88;color:#5A5040;max-width:400px;margin-bottom:2rem}
+.lux-divider{width:40px;height:2px;background:linear-gradient(to right,#B08030,#D4B060);border-radius:99px;margin-bottom:2rem}
+
+.lux-features{display:flex;flex-direction:column;gap:.9rem;margin-bottom:2.5rem}
+.lf{display:flex;align-items:center;gap:1rem}
+.lf-icon{
+  width:40px;height:40px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,#B08030 0%,#D4B060 100%);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.lf-text strong{display:block;font-size:.72rem;font-weight:700;color:#18140A;margin-bottom:.1rem}
+.lf-text span{font-size:.62rem;color:#7A7060}
+
+.lux-cta{
+  background:linear-gradient(135deg,#C09030 0%,#D4B060 100%);
+  color:#18140A;font-size:.62rem;font-weight:700;letter-spacing:.06em;
+  padding:.85rem 2rem;border-radius:100px;border:none;cursor:none;
+  width:fit-content;transition:opacity .3s;display:inline-block;
+}
+.lux-cta:hover{opacity:.85}
+
+.lux-right{position:relative;overflow:hidden;background:#EDE5D5}
+.lux-img-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;gap:3px;height:100%;
+}
+.li{overflow:hidden;position:relative}
+.li img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(.75);transition:transform .8s,filter .5s}
+.li:hover img{transform:scale(1.07);filter:brightness(.85) saturate(.85)}
+.li-lbl{position:absolute;bottom:.7rem;left:.9rem;font-size:.48rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);z-index:2}
+.li-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,16,5,.55) 0%,transparent 55%)}
+.lux-left-fade{position:absolute;top:0;left:0;bottom:0;width:60px;background:linear-gradient(to right,#EDE5D5,transparent);z-index:3;pointer-events:none}
+
+/* ══════════════════════════════════
+   §4  DINING
+══════════════════════════════════ */
+#dining{background:var(--bg2)}
+
+.dining-header{position:absolute;top:2rem;left:3.5rem;z-index:5}
+.dining-grid{width:100%;height:100%;display:grid;grid-template-columns:1.3fr 1fr 1fr}
+.dc{position:relative;overflow:hidden;cursor:none;border-right:1px solid rgba(255,255,255,.04)}
+.dc:last-child{border-right:none}
+.dc-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s}
+.dc:hover .dc-img{transform:scale(1.06)}
+.dc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,5,.97) 32%,rgba(11,10,5,.5) 65%,rgba(11,10,5,.1) 100%)}
+.dc-body{position:absolute;bottom:0;left:0;right:0;padding:2.2rem 2rem;z-index:2}
+.dc-tag-top{
+  display:inline-block;font-size:.48rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);
+  padding:.22rem .7rem;border-radius:100px;margin-bottom:.6rem;
+}
+.dc-title{font-size:1.75rem;font-weight:800;color:var(--w);letter-spacing:-.03em;margin-bottom:.45rem;line-height:1}
+.dc-desc{font-size:.64rem;color:var(--tm);line-height:1.65;margin-bottom:.9rem}
+.dc-count{font-size:.5rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--td)}
+
+/* ══════════════════════════════════
+   §5  ENTERTAINMENT
+══════════════════════════════════ */
+#entertainment{background:var(--bg)}
+
+.ent-wrap{width:100%;height:100%;padding:7rem 3rem 3rem;display:flex;flex-direction:column;justify-content:space-between}
+.ent-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem}
+.ent-h{font-size:clamp(3rem,6vw,5.5rem);font-weight:400;line-height:.9;letter-spacing:-.02em;color:var(--w);font-family:'Gloock',serif}
+.ent-h em{font-style:italic;font-family:'Fraunces',serif;font-weight:300;color:var(--gold2)}
+.ent-counter-box{text-align:right;background:var(--card);border:1px solid var(--bdr2);border-radius:16px;padding:1rem 1.5rem}
+.ent-bnum{font-size:3rem;font-weight:900;color:var(--w);line-height:1;letter-spacing:-.05em}
+.ent-gold-suf{color:var(--gold2)}
+.ent-blbl{font-size:.5rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--td)}
+
+.ent-panels{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1rem;flex:1}
+.ep{position:relative;overflow:hidden;border-radius:20px;cursor:none}
+.ep-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.4;transition:opacity .6s,transform .9s}
+.ep:hover .ep-img{opacity:.6;transform:scale(1.04)}
+.ep-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,5,.98) 30%,rgba(11,10,5,.55) 65%,transparent 100%)}
+.ep-cnt{position:absolute;bottom:0;left:0;right:0;padding:2.2rem}
+.ep-badge{
+  display:inline-block;font-size:.46rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);
+  padding:.22rem .7rem;border-radius:100px;margin-bottom:.7rem;
+}
+.ep-ghost{font-size:5rem;font-weight:900;color:var(--gold);opacity:.1;line-height:1;letter-spacing:-.05em;margin-bottom:-.5rem}
+.ep-title{font-size:1.9rem;font-weight:800;color:var(--w);letter-spacing:-.03em;margin-bottom:.45rem;line-height:1}
+.ep-desc{font-size:.64rem;color:var(--tm);line-height:1.65}
+
+/* ══════════════════════════════════
+   §6  EVENTS
+══════════════════════════════════ */
+#events{background:var(--bg2)}
+
+.ev-wrap{max-width:1280px;width:100%;padding:0 3rem}
+.ev-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem}
+.ev-h{font-size:clamp(2.5rem,5vw,5rem);font-weight:400;line-height:.9;letter-spacing:-.02em;color:var(--w);font-family:'Gloock',serif}
+.ev-h em{font-style:italic;font-family:'Fraunces',serif;font-weight:300;color:var(--gold2)}
+.ev-counter{text-align:right}
+.ev-big{font-size:4rem;font-weight:900;color:var(--w);line-height:1;letter-spacing:-.06em}
+.ev-big em{color:var(--gold2);font-style:normal}
+.ev-blbl{font-size:.52rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--td)}
+
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.evc{
+  border-radius:20px;overflow:hidden;background:var(--card);
+  border:1px solid var(--bdr2);cursor:none;transition:border-color .35s,transform .3s;
+}
+.evc:hover{border-color:var(--bdr);transform:translateY(-4px)}
+.evc-photo{height:160px;overflow:hidden;position:relative}
+.evc-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(.75);transition:transform .8s,filter .5s}
+.evc:hover .evc-photo img{transform:scale(1.08);filter:brightness(.65) saturate(.85)}
+.evc-photo-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,var(--card) 100%)}
+.evc-body{padding:1.4rem 1.5rem 1.6rem}
+.evc-label{
+  display:inline-block;font-size:.48rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);
+  padding:.2rem .65rem;border-radius:100px;margin-bottom:.7rem;
+}
+.evc-name{font-size:1.2rem;font-weight:800;color:var(--w);letter-spacing:-.03em;margin-bottom:.4rem;line-height:1.1}
+.evc-desc{font-size:.62rem;color:var(--tm);line-height:1.7;margin-bottom:1rem}
+.evc-kpis{display:flex;gap:1.2rem;padding-top:.9rem;border-top:1px solid var(--bdr2)}
+.evc-kpi strong{display:block;font-size:1.2rem;font-weight:900;color:var(--w);letter-spacing:-.03em}
+.evc-kpi span{font-size:.48rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--td)}
+
+/* ══════════════════════════════════
+   §7  SPONSORSHIP
+══════════════════════════════════ */
+#sponsorship{background:var(--bg)}
+
+.sp-wrap{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr}
+
+.sp-left{position:relative;overflow:hidden}
+.sp-bg-img{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1400&q=80');background-size:cover;background-position:center;filter:brightness(.22) saturate(.6)}
+.sp-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,10,5,.92) 0%,rgba(11,10,5,.6) 100%)}
+.sp-right-fade{position:absolute;top:0;right:0;bottom:0;width:80px;background:linear-gradient(to right,transparent,var(--bg));z-index:2;pointer-events:none}
+.sp-left-cnt{position:relative;z-index:3;padding:5.5rem 3.5rem;height:100%;display:flex;flex-direction:column;justify-content:center}
+.sp-title{font-size:clamp(2.5rem,4.5vw,4.5rem);font-weight:400;line-height:.9;letter-spacing:-.02em;color:var(--w);margin-bottom:1.3rem;font-family:'Gloock',serif}
+.sp-title em{font-style:italic;font-family:'Fraunces',serif;font-weight:300;color:var(--gold2)}
+.sp-body{font-size:.71rem;line-height:1.88;color:var(--tm);margin-bottom:2rem;max-width:380px}
+.sp-quote{display:flex;gap:1rem;margin-bottom:2.2rem}
+.sq-line{width:3px;border-radius:99px;min-height:48px;background:linear-gradient(to bottom,var(--gold),var(--gold2));flex-shrink:0}
+.sq-text{font-size:.92rem;font-style:italic;font-family:'Playfair Display',serif;font-weight:700;color:var(--tm);line-height:1.6}
+.sq-attr{font-size:.5rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--td);margin-top:.45rem}
+
+.sp-right{display:flex;flex-direction:column;gap:0}
+.tier{
+  flex:1;padding:2.5rem 2.8rem;border-bottom:1px solid var(--bdr2);
+  cursor:none;transition:background .3s;position:relative;overflow:hidden;
+}
+.tier-img-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .5s}
+.tier:hover .tier-img-bg{opacity:.07}
+.tier:last-child{border-bottom:none}
+.tier:hover{background:var(--card)}
+.tier-badge{
+  display:inline-block;font-size:.48rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  padding:.22rem .7rem;border-radius:100px;margin-bottom:.65rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);
+}
+.tier-badge-out{background:transparent;border:1.5px solid var(--bdr);color:var(--gold2)}
+.tier-name{font-size:1.6rem;font-weight:800;color:var(--w);letter-spacing:-.03em;margin-bottom:.8rem}
+.tier-perks{list-style:none;display:flex;flex-direction:column;gap:.38rem}
+.tier-perks li{font-size:.63rem;color:var(--tm);padding-left:1.1rem;position:relative}
+.tier-perks li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:.55rem}
+
+/* ══════════════════════════════════
+   §8  CONNECT
+══════════════════════════════════ */
+#connect{background:var(--bg)}
+
+.connect-bg-photos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;opacity:.12}
+.cbp{overflow:hidden}
+.cbp img{width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(.4)}
+.connect-mask{position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(11,10,5,.75) 0%,rgba(11,10,5,.95) 80%)}
+
+/* gold ring decoration */
+.gold-ring-deco{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  border:1px solid rgba(212,148,58,.12);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.gold-ring-deco.r2{width:400px;height:400px;border-color:rgba(212,148,58,.18)}
+.gold-ring-deco.r3{width:200px;height:200px;border-color:rgba(212,148,58,.25)}
+
+.connect-cnt{position:relative;z-index:2;text-align:center;max-width:680px;padding:2rem}
+.connect-h{font-size:clamp(3.5rem,8vw,7.5rem);font-weight:400;line-height:.88;letter-spacing:-.03em;color:var(--w);margin-bottom:1.3rem;font-family:'Gloock',serif}
+.connect-h em{font-style:italic;font-family:'Fraunces',serif;font-weight:300;color:var(--gold2)}
+.connect-sub{font-size:.74rem;line-height:1.9;color:var(--tm);margin-bottom:3rem;max-width:480px;margin-left:auto;margin-right:auto}
+.connect-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+
+.contact-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.ci{
+  background:var(--card);border:1px solid var(--bdr2);border-radius:14px;
+  padding:.9rem 1.3rem;text-align:center;min-width:160px;
+}
+.ci-lbl{font-size:.48rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--td);display:block;margin-bottom:.25rem}
+.ci-val{font-size:.64rem;font-weight:500;color:var(--gold2)}
+
+.footer-txt{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);font-size:.46rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--td);white-space:nowrap;z-index:2}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  body{cursor:auto}
+  #cursor{display:none}
+  .topbar{padding:1rem 1.2rem}
+  .nav-links{display:none}
+  .dot-nav{display:none}
+  .hero-inner{grid-template-columns:1fr;padding:6rem 1.5rem 0}
+  .hero-right,.hero-mini-row{display:none}
+  .scale-cards{grid-template-columns:1fr 1fr}
+  .scale-top{grid-template-columns:1fr}
+  .retail-wrap,.lux-wrap,.sp-wrap{grid-template-columns:1fr}
+  .retail-left,.lux-right,.sp-left{display:none}
+  .retail-right,.lux-left{padding:4rem 1.5rem}
+  .sp-left-cnt{padding:4rem 1.5rem}
+  .ent-panels{grid-template-columns:1fr}
+  .ev-grid{grid-template-columns:1fr}
+  .dining-grid{grid-template-columns:1fr}
+  .connect-bg-photos{opacity:.08}
+  .btn-gold,.btn-out,.nav-cta,.lux-cta{cursor:pointer}
+  a,button,div[onclick]{cursor:pointer}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"><div class="c-outer"></div><div class="c-inner"></div></div>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="logo-mark">
+    <div class="logo-icon">M</div>
+    <div><div class="logo-text">Mall of America</div><div class="logo-sub">Bloomington, Minnesota</div></div>
+  </div>
+  <nav class="nav-links">
+    <a onclick="go('scale')">Scale</a>
+    <a onclick="go('retail')">Retail</a>
+    <a onclick="go('luxury')">Luxury</a>
+    <a onclick="go('entertainment')">Entertainment</a>
+    <a onclick="go('events')">Events</a>
+    <a onclick="go('sponsorship')">Sponsorship</a>
+  </nav>
+  <button class="nav-cta" onclick="go('connect')">Partner With Us</button>
+</header>
+
+<!-- DOT NAV -->
+<nav class="dot-nav">
+  <div class="dn on"  data-s="hero"          data-l="Overview"      onclick="go('hero')"></div>
+  <div class="dn"     data-s="scale"         data-l="Scale"         onclick="go('scale')"></div>
+  <div class="dn"     data-s="retail"        data-l="Retail"        onclick="go('retail')"></div>
+  <div class="dn"     data-s="luxury"        data-l="Luxury"        onclick="go('luxury')"></div>
+  <div class="dn"     data-s="dining"        data-l="Dining"        onclick="go('dining')"></div>
+  <div class="dn"     data-s="entertainment" data-l="Entertainment" onclick="go('entertainment')"></div>
+  <div class="dn"     data-s="events"        data-l="Events"        onclick="go('events')"></div>
+  <div class="dn"     data-s="sponsorship"   data-l="Sponsorship"   onclick="go('sponsorship')"></div>
+  <div class="dn"     data-s="connect"       data-l="Connect"       onclick="go('connect')"></div>
+</nav>
+
+<main class="deck" id="deck">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="sec" id="hero">
+    <!-- geo decorators -->
+    <div class="geo-sq" style="width:10px;height:10px;top:140px;left:420px;border-radius:3px;opacity:.7;animation:float2 5s ease-in-out infinite"></div>
+    <div class="geo-sq" style="width:6px;height:6px;top:110px;left:460px;border-radius:2px;opacity:.4;animation:float2 7s 1s ease-in-out infinite"></div>
+    <div class="geo-sq-out" style="width:14px;height:14px;top:200px;right:420px;border-radius:4px;opacity:.5;animation:float 6s 2s ease-in-out infinite"></div>
+    <div class="geo-dot" style="width:5px;height:5px;top:320px;left:300px;opacity:.4;animation:float 8s ease-in-out infinite"></div>
+
+    <div class="hero-inner">
+      <!-- LEFT -->
+      <div class="hero-left">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span class="hero-badge-txt">America's #1 Visited Destination</span>
+        </div>
+
+        <h1 class="hero-h1">
+          <span>The World</span>
+          <span class="gold-word">Comes Here.</span>
+        </h1>
+
+        <p class="hero-sub">Mall of America is more than the largest mall in the United States. It is a city within a city — 5.6 million sq ft of retail, dining, entertainment, and events drawing 40M+ visitors each year from every corner of the globe.</p>
+
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="go('scale')">Explore the Opportunity</button>
+          <button class="btn-out" onclick="go('connect')">Request Partnership</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hs-pill"><span class="hs-num">40M+</span><span class="hs-lbl">Visitors / Year</span></div>
+          <div class="hs-pill"><span class="hs-num">520+</span><span class="hs-lbl">Stores</span></div>
+          <div class="hs-pill"><span class="hs-num">$78K+</span><span class="hs-lbl">Avg HH Income</span></div>
+          <div class="hs-pill"><span class="hs-num">0%</span><span class="hs-lbl">Clothing Tax</span></div>
+        </div>
+      </div>
+
+      <!-- RIGHT — Gold card stack -->
+      <div class="hero-right" style="position:relative">
+        <!-- main photo card -->
+        <div style="position:relative;border-radius:24px;overflow:hidden;height:340px;animation:float 7s ease-in-out infinite;box-shadow:0 40px 80px rgba(0,0,0,.6)">
+          <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=900&q=88" style="width:100%;height:100%;object-fit:cover;filter:brightness(.65) saturate(.85)" alt="">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(192,120,30,.15) 0%,transparent 60%)"></div>
+          <!-- visitor bubble -->
+          <div class="visitor-bubble">
+            <div class="vb-avatar-stack">
+              <div class="vb-av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=70" alt=""></div>
+              <div class="vb-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=70" alt=""></div>
+              <div class="vb-av"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=80&q=70" alt=""></div>
+              <div class="vb-plus">+</div>
+            </div>
+            <div class="vb-text">
+              <strong>40M+ Visitors</strong>
+              <span>Active Yearly</span>
+            </div>
+          </div>
+          <!-- stat card -->
+          <div class="hero-stat-card">
+            <span class="hsc-num">5.6M</span>
+            <span class="hsc-lbl">Square Feet</span>
+          </div>
+        </div>
+
+        <!-- gold abstract orb card -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem">
+          <div style="border-radius:20px;overflow:hidden;height:160px;background:linear-gradient(135deg,#2A2010 0%,#5A3C10 40%,#C08028 70%,#E0C050 100%);position:relative;animation:float2 9s 1s ease-in-out infinite;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+              <!-- CSS liquid gold orb -->
+              <div style="width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#F8E090 0%,#D4A030 35%,#8A5010 70%,#3A1A04 100%);box-shadow:0 8px 30px rgba(180,100,20,.6),inset 0 -10px 20px rgba(255,220,100,.2)"></div>
+            </div>
+            <div style="position:absolute;bottom:.7rem;left:1rem">
+              <div style="font-size:.48rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,200,100,.7)">Luxury Retail</div>
+            </div>
+          </div>
+          <div style="border-radius:20px;overflow:hidden;height:160px;position:relative;animation:float 8s 2s ease-in-out infinite">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=80" style="width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.7)" alt="">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(192,120,30,.2),transparent)"></div>
+            <div style="position:absolute;bottom:.7rem;left:1rem">
+              <div style="font-size:.48rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,200,100,.7)">400+ Events/Year</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- logo strip -->
+    <div class="logo-strip">
+      <span class="ls-label">Featured Tenants</span>
+      <div class="ls-sep"></div>
+      <div class="ls-logos">
+        <span class="ls-logo">Nike</span><div class="ls-sep"></div>
+        <span class="ls-logo">Apple</span><div class="ls-sep"></div>
+        <span class="ls-logo">Zara</span><div class="ls-sep"></div>
+        <span class="ls-logo">H&amp;M</span><div class="ls-sep"></div>
+        <span class="ls-logo">Sephora</span><div class="ls-sep"></div>
+        <span class="ls-logo">Levi's</span><div class="ls-sep"></div>
+        <span class="ls-logo">Coach</span>
+      </div>
+    </div>
+
+    <div class="scroll-hint"><div class="sh-line"></div><span class="sh-txt">Scroll to explore</span></div>
+  </section>
+
+  <!-- ═══ SCALE ═══ -->
+  <section class="sec" id="scale">
+    <div class="scale-bg-img" style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1920&q=60');background-size:cover;background-position:center;opacity:.04;filter:saturate(0)"></div>
+    <!-- geo decorators -->
+    <div class="geo-sq" style="width:8px;height:8px;top:120px;right:100px;border-radius:2px;opacity:.5;animation:float2 6s ease-in-out infinite"></div>
+    <div class="geo-ring" style="width:80px;height:80px;top:80px;right:60px;opacity:.15;animation:float 10s ease-in-out infinite"></div>
+
+    <div class="scale-wrap">
+      <div class="scale-top">
+        <div>
+          <p class="eyebrow rv scale-eyebrow">By the Numbers</p>
+          <h2 class="scale-h rv d1">A Destination of<br><em>Singular Scale</em></h2>
+        </div>
+        <p class="scale-intro rv d2">Mall of America is not just the nation's largest mall — it is the country's premier mixed-use destination drawing visitors from every state and over 150 countries worldwide.</p>
+      </div>
+
+      <div class="scale-cards">
+        <div class="sc-card rv d1">
+          <div class="sc-card-accent"></div>
+          <div class="sc-img-bg" style="background-image:url('https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400&q=60')"></div>
+          <div class="sc-num"><span class="counter" data-to="40">0</span><span class="sc-suf">M+</span></div>
+          <div class="sc-lbl">Annual Visitors</div>
+          <p class="sc-note">More than Disney World, the Grand Canyon & Graceland — combined</p>
+        </div>
+        <div class="sc-card rv d2">
+          <div class="sc-card-accent"></div>
+          <div class="sc-img-bg" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=60')"></div>
+          <div class="sc-num"><span class="counter" data-to="520">0</span><span class="sc-suf">+</span></div>
+          <div class="sc-lbl">Retail Stores</div>
+          <p class="sc-note">Every format, every tier, every category — 4 full levels of retail</p>
+        </div>
+        <div class="sc-card rv d3">
+          <div class="sc-card-accent"></div>
+          <div class="sc-img-bg" style="background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&q=60')"></div>
+          <div class="sc-num">5.6<span class="sc-suf">M</span></div>
+          <div class="sc-lbl">Square Feet</div>
+          <p class="sc-note">2.87M leasable — equivalent to 87 American football fields</p>
+        </div>
+        <div class="sc-card rv d4">
+          <div class="sc-card-accent"></div>
+          <div class="sc-img-bg" style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=60')"></div>
+          <div class="sc-num"><span class="counter" data-to="24">0</span><span class="sc-suf">M</span></div>
+          <div class="sc-lbl">Market Reach</div>
+          <p class="sc-note">People within a one-day drive — the heartland's top destination</p>
+        </div>
+      </div>
+
+      <div class="scale-bottom rv d2">
+        <div class="sb-left">
+          <h3 class="sb-head">Premium<br>Audience</h3>
+          <p class="sb-sub">62% of visitors travel 150+ miles. $78K+ avg HH income. 150+ countries represented.</p>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-meta"><span>Destination Visitors (150+ mi)</span><span>62%</span></div><div class="bar-track"><div class="bar-fill" data-w="62"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span>International Visitors</span><span>18%</span></div><div class="bar-track"><div class="bar-fill" data-w="18"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span>Household Income $75K+</span><span>54%</span></div><div class="bar-track"><div class="bar-fill" data-w="54"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span>Ages 18–44</span><span>48%</span></div><div class="bar-track"><div class="bar-fill" data-w="48"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span>Female Visitors</span><span>57%</span></div><div class="bar-track"><div class="bar-fill" data-w="57"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RETAIL ═══ -->
+  <section class="sec" id="retail">
+    <div class="retail-wrap">
+      <div class="retail-left">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000&q=88" alt="Shopping">
+        <div class="retail-left-mask"></div>
+        <div class="retail-left-card">
+          <p class="rlc-title">Why Mall of America Retail</p>
+          <p class="rlc-body">Zero clothing tax in Minnesota amplifies every transaction — a powerful, built-in advantage no other retail environment in America offers.</p>
+        </div>
+      </div>
+      <div class="retail-right">
+        <p class="eyebrow rv">Retail Universe</p>
+        <h2 class="headline rv d1" style="margin-bottom:.9rem">Every Brand.<br><em>One Address.</em></h2>
+        <p class="body-text rv d2" style="margin-bottom:.5rem">From global luxury flagships to DTC pop-ups, legacy department stores to emerging independents. Every leasing format available at every scale.</p>
+        <div class="tag-grid rv d2">
+          <div class="tag on">Luxury</div><div class="tag">Fashion</div><div class="tag">Beauty</div>
+          <div class="tag">Technology</div><div class="tag">Sportswear</div><div class="tag">Home</div>
+          <div class="tag">Specialty</div><div class="tag">Pop-Up</div>
+        </div>
+        <p class="body-text rv d3" style="margin-bottom:2rem">Permanent flagships, short-term suites, kiosk activations, immersive pop-up builds. Every deal customized to your brand's goals and timeline.</p>
+        <div class="retail-stat-row rv d4">
+          <div class="rs"><span class="rs-n">0%</span><span class="rs-l">Clothing Tax</span></div>
+          <div class="rs"><span class="rs-n">4</span><span class="rs-l">Retail Levels</span></div>
+          <div class="rs"><span class="rs-n">2.87M</span><span class="rs-l">SF Leasable</span></div>
+        </div>
+        <div class="rv d5" style="margin-top:1.5rem;display:flex;gap:.8rem">
+          <button class="btn-gold" onclick="go('connect')">Leasing Inquiry</button>
+          <button class="btn-out" onclick="go('connect')">Pop-Up Spaces</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LUXURY ═══ -->
+  <section class="sec" id="luxury">
+    <div class="lux-wrap">
+      <div class="lux-left">
+        <p class="lux-eyebrow rv">Luxury Wing</p>
+        <h2 class="lux-title rv d1">Elevated<br><em>by Design.</em></h2>
+        <div class="lux-divider rv d2"></div>
+        <p class="lux-body rv d2">Mall of America's luxury corridor competes with the world's finest retail districts — premium architecture, white-glove service, and a client base with both the means and intent to spend.</p>
+        <div class="lux-features rv d3">
+          <div class="lf"><div class="lf-icon">✦</div><div class="lf-text"><strong>2.4× Average Spend</strong><span>vs. national mall luxury benchmark</span></div></div>
+          <div class="lf"><div class="lf-icon">🌍</div><div class="lf-text"><strong>150+ Countries</strong><span>represented in international visitor base</span></div></div>
+          <div class="lf"><div class="lf-icon">%</div><div class="lf-text"><strong>0% Clothing Tax</strong><span>amplifies every luxury transaction in MN</span></div></div>
+        </div>
+        <button class="lux-cta rv d4" onclick="go('connect')">Luxury Leasing Inquiry</button>
+      </div>
+      <div class="lux-right">
+        <div class="lux-left-fade"></div>
+        <div class="lux-img-grid">
+          <div class="li"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=88" alt="Watch"><div class="li-ov"></div><span class="li-lbl">Timepieces</span></div>
+          <div class="li"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=88" alt="Beauty"><div class="li-ov"></div><span class="li-lbl">Beauty</span></div>
+          <div class="li"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=88" alt="Bags"><div class="li-ov"></div><span class="li-lbl">Leather Goods</span></div>
+          <div class="li"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=88" alt="Fashion"><div class="li-ov"></div><span class="li-lbl">Ready-to-Wear</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ DINING ═══ -->
+  <section class="sec" id="dining">
+    <div class="dining-header rv">
+      <p class="eyebrow">Dining &amp; Lifestyle</p>
+      <h2 class="headline" style="font-size:2.2rem"><em>Food</em> as Destination</h2>
+    </div>
+    <div class="dining-grid">
+      <div class="dc">
+        <div class="dc-img" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1100&q=88')"></div>
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag-top">Fine Dining</span>
+          <h3 class="dc-title">Elevated Culinary</h3>
+          <p class="dc-desc">White-tablecloth restaurants, celebrity-chef concepts, and award-winning kitchens. A dining scene that drives visits in its own right.</p>
+          <span class="dc-count">20+ Signature Restaurants</span>
+        </div>
+      </div>
+      <div class="dc">
+        <div class="dc-img" style="background-image:url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=900&q=88')"></div>
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag-top">Fast Casual</span>
+          <h3 class="dc-title">All-Day Energy</h3>
+          <p class="dc-desc">From specialty coffee to global street food — every meal occasion, every guest type, all day and into the night.</p>
+          <span class="dc-count">50+ Concepts</span>
+        </div>
+      </div>
+      <div class="dc">
+        <div class="dc-img" style="background-image:url('https://images.unsplash.com/photo-1551218808-94e220e084d2?w=900&q=88')"></div>
+        <div class="dc-ov"></div>
+        <div class="dc-body">
+          <span class="dc-tag-top">Bar &amp; Nightlife</span>
+          <h3 class="dc-title">After Dark</h3>
+          <p class="dc-desc">Craft cocktail bars, entertainment dining, late-night concepts. MOA transforms after hours — nightlife-adjacent volume, rare in any mall.</p>
+          <span class="dc-count">Evening Programming</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ENTERTAINMENT ═══ -->
+  <section class="sec" id="entertainment">
+    <div class="geo-sq" style="width:9px;height:9px;top:130px;right:120px;border-radius:3px;opacity:.6;animation:float2 5s ease-in-out infinite"></div>
+    <div class="geo-ring" style="width:60px;height:60px;top:90px;right:80px;opacity:.15;animation:float 8s 1s ease-in-out infinite"></div>
+    <div class="ent-wrap">
+      <div class="ent-top">
+        <div>
+          <p class="eyebrow rv">Attractions &amp; Entertainment</p>
+          <h2 class="ent-h rv d1">Beyond <em>Retail</em></h2>
+        </div>
+        <div class="ent-counter-box rv d2">
+          <div class="ent-bnum">3<span class="ent-gold-suf">+</span></div>
+          <div class="ent-blbl">World-Class Attractions</div>
+        </div>
+      </div>
+      <div class="ent-panels">
+        <div class="ep rv scale d1">
+          <div class="ep-img" style="background-image:url('https://images.unsplash.com/photo-1543872084-c7bd3822856f?w=1100&q=88')"></div>
+          <div class="ep-ov"></div>
+          <div class="ep-cnt">
+            <span class="ep-badge">Nation's Largest</span>
+            <div class="ep-ghost">01</div>
+            <h3 class="ep-title">Nickelodeon Universe</h3>
+            <p class="ep-desc">The nation's largest indoor theme park. 7 acres. 27 rides. SpongeBob, TMNT, Dora. The single biggest reason people specifically travel to Mall of America.</p>
+          </div>
+        </div>
+        <div class="ep rv scale d2">
+          <div class="ep-img" style="background-image:url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=900&q=88')"></div>
+          <div class="ep-ov"></div>
+          <div class="ep-cnt">
+            <div class="ep-ghost">02</div>
+            <h3 class="ep-title">SEA LIFE Aquarium</h3>
+            <p class="ep-desc">1.2M gallons. Minnesota's largest aquarium. 10,000+ sea creatures, walk-through tunnels. Extends dwell time by hours.</p>
+          </div>
+        </div>
+        <div class="ep rv scale d3">
+          <div class="ep-img" style="background-image:url('https://images.unsplash.com/photo-1511882150382-421056c89033?w=900&q=88')"></div>
+          <div class="ep-ov"></div>
+          <div class="ep-cnt">
+            <div class="ep-ghost">03</div>
+            <h3 class="ep-title">Crayola Experience</h3>
+            <p class="ep-desc">25 activities across 60,000 sq ft. The world's only permanent standalone Crayola attraction. Commands repeat family visits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EVENTS ═══ -->
+  <section class="sec" id="events">
+    <div class="ev-wrap">
+      <div class="ev-top">
+        <div>
+          <p class="eyebrow rv">Events Platform</p>
+          <h2 class="ev-h rv d1">The Stage Is<br><em>Already Set</em></h2>
+        </div>
+        <div class="ev-counter rv d2">
+          <div class="ev-big">400<em>+</em></div>
+          <div class="ev-blbl">Events per Year</div>
+        </div>
+      </div>
+      <div class="ev-grid">
+        <div class="evc rv d1">
+          <div class="evc-photo"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80" alt="Concert"><div class="evc-photo-ov"></div></div>
+          <div class="evc-body">
+            <span class="evc-label">Concerts &amp; Music</span>
+            <h3 class="evc-name">Live Performances</h3>
+            <p class="evc-desc">The Rotunda delivers full production for 1,200 guests. Chart-topping artists, national broadcasts, viral cultural moments.</p>
+            <div class="evc-kpis">
+              <div class="evc-kpi"><strong>1,200</strong><span>Capacity</span></div>
+              <div class="evc-kpi"><strong>Full AV</strong><span>Production</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="evc rv d2">
+          <div class="evc-photo"><img src="https://images.unsplash.com/photo-1522158637959-30385a09e0da?w=800&q=80" alt="Activation"><div class="evc-photo-ov"></div></div>
+          <div class="evc-body">
+            <span class="evc-label">Brand Activations</span>
+            <h3 class="evc-name">Brand Experiences</h3>
+            <p class="evc-desc">500 to 50,000 sq ft of turnkey activation space. Apple, Netflix, Nike, Disney — all past partners.</p>
+            <div class="evc-kpis">
+              <div class="evc-kpi"><strong>50K SF</strong><span>Max Space</span></div>
+              <div class="evc-kpi"><strong>40M</strong><span>Annual Reach</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="evc rv d3">
+          <div class="evc-photo"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80" alt="Corporate"><div class="evc-photo-ov"></div></div>
+          <div class="evc-body">
+            <span class="evc-label">Corporate Events</span>
+            <h3 class="evc-name">Convention &amp; Corporate</h3>
+            <p class="evc-desc">10,000+ sq ft meeting space. On-property JW Marriott (342 rooms). Full catering and AV — one partner, zero headaches.</p>
+            <div class="evc-kpis">
+              <div class="evc-kpi"><strong>10K SF</strong><span>Meeting Space</span></div>
+              <div class="evc-kpi"><strong>342</strong><span>Hotel Rooms</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SPONSORSHIP ═══ -->
+  <section class="sec" id="sponsorship">
+    <div class="sp-wrap">
+      <div class="sp-left">
+        <div class="sp-bg-img"></div>
+        <div class="sp-ov"></div>
+        <div class="sp-right-fade"></div>
+        <div class="sp-left-cnt">
+          <p class="eyebrow rv">Brand Partnerships</p>
+          <h2 class="sp-title rv d1">Your Brand.<br><em>40 Million</em><br>Impressions.</h2>
+          <p class="sp-body rv d2">Category-exclusive sponsorship rights, year-round activation presence, 200+ digital screens, and custom programming — all in one integrated partnership.</p>
+          <div class="sp-quote rv d3">
+            <div class="sq-line"></div>
+            <div>
+              <p class="sq-text">"Our Mall of America partnership delivered 6× the impressions of a comparable out-of-home campaign at a fraction of the cost."</p>
+              <p class="sq-attr">— Global FMCG Brand, Category Sponsor</p>
+            </div>
+          </div>
+          <div class="rv d4"><button class="btn-gold" onclick="go('connect')">Request Sponsorship Deck</button></div>
+        </div>
+      </div>
+      <div class="sp-right">
+        <div class="tier">
+          <div class="tier-img-bg" style="background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=60')"></div>
+          <span class="tier-badge">Founding Partner</span>
+          <div class="tier-name">Destination Tier</div>
+          <ul class="tier-perks">
+            <li>Category exclusivity across the entire property</li>
+            <li>Naming rights for anchor entertainment zone or venue</li>
+            <li>Year-round activation space up to 5,000 sq ft</li>
+            <li>Title sponsorship of flagship annual programming</li>
+            <li>Custom content production &amp; editorial placement</li>
+            <li>Premium digital network — 200+ screens</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <div class="tier-img-bg" style="background-image:url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&q=60')"></div>
+          <span class="tier-badge tier-badge-out">Premier Partner</span>
+          <div class="tier-name">Platform Tier</div>
+          <ul class="tier-perks">
+            <li>Digital display network priority placement</li>
+            <li>Quarterly pop-up activation rights</li>
+            <li>Co-branded seasonal events &amp; programming</li>
+            <li>Audience data, insights &amp; reporting access</li>
+            <li>Social amplification across MOA channels</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONNECT ═══ -->
+  <section class="sec" id="connect">
+    <div class="connect-bg-photos">
+      <div class="cbp"><img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400&q=60" alt=""></div>
+      <div class="cbp"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=60" alt=""></div>
+      <div class="cbp"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60" alt=""></div>
+      <div class="cbp"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=60" alt=""></div>
+    </div>
+    <div class="connect-mask"></div>
+    <div class="gold-ring-deco"></div>
+    <div class="gold-ring-deco r2"></div>
+    <div class="gold-ring-deco r3"></div>
+
+    <div class="connect-cnt">
+      <p class="eyebrow rv">The Opportunity Is Open</p>
+      <h2 class="connect-h rv d1">Let's Build<br><em>Something<br>Here</em></h2>
+      <p class="connect-sub rv d2">Whether you're opening a flagship, launching a brand activation, booking a venue, or building a long-term sponsorship — 40 million reasons are waiting.</p>
+      <div class="connect-btns rv d3">
+        <button class="btn-gold">Leasing Inquiry</button>
+        <button class="btn-out">Sponsorship Deck</button>
+        <button class="btn-out">Event Booking</button>
+      </div>
+      <div class="contact-row rv d4">
+        <div class="ci"><span class="ci-lbl">Commercial Leasing</span><span class="ci-val">leasing@mallofamerica.com</span></div>
+        <div class="ci"><span class="ci-lbl">Brand Partnerships</span><span class="ci-val">partners@mallofamerica.com</span></div>
+        <div class="ci"><span class="ci-lbl">Events &amp; Venues</span><span class="ci-val">events@mallofamerica.com</span></div>
+      </div>
+    </div>
+    <p class="footer-txt">© 2025 Mall of America · Bloomington, Minnesota · mallofamerica.com</p>
+  </section>
+
+</main>
+
+<script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cursor');
+const co=cur.querySelector('.c-outer'),ci2=cur.querySelector('.c-inner');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;ci2.style.left=mx+'px';ci2.style.top=my+'px'});
+(function lerp(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;co.style.left=rx+'px';co.style.top=ry+'px';requestAnimationFrame(lerp)})();
+document.querySelectorAll('button,a,[onclick],.tag,.tier,.evc,.dc,.ep,.li').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('hovering'));
+});
+
+/* ── NAV ── */
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+window.go=go;
+const SECS=['hero','scale','retail','luxury','dining','entertainment','events','sponsorship','connect'];
+const dns=document.querySelectorAll('.dn');
+const secs=document.querySelectorAll('.sec');
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const id=e.target.id;
+    dns.forEach(d=>d.classList.toggle('on',d.dataset.s===id));
+    e.target.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
+    e.target.querySelectorAll('.sc-card').forEach(c=>c.classList.add('on'));
+    e.target.querySelectorAll('.counter').forEach(el=>{
+      if(el.dataset.done)return;el.dataset.done='1';
+      const t=parseInt(el.dataset.to,10),s=performance.now();
+      (function tick(n){const p=Math.min((n-s)/1600,1);el.textContent=Math.round((1-Math.pow(1-p,3))*t);if(p<1)requestAnimationFrame(tick)})(performance.now());
+    });
+    e.target.querySelectorAll('.bar-fill').forEach(b=>setTimeout(()=>b.style.width=b.dataset.w+'%',400));
+  });
+},{threshold:0.3});
+secs.forEach(s=>obs.observe(s));
+
+document.addEventListener('keydown',e=>{
+  const d=document.getElementById('deck'),idx=Math.round(d.scrollTop/window.innerHeight);
+  if(e.key==='ArrowDown'&&idx<SECS.length-1)go(SECS[idx+1]);
+  if(e.key==='ArrowUp'&&idx>0)go(SECS[idx-1]);
+});
+
+document.querySelectorAll('.tag').forEach(t=>{
+  t.addEventListener('click',function(){
+    this.closest('.tag-grid').querySelectorAll('.tag').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
